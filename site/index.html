@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#122b3c">
+<title>Spacetel Non-CSP rankings</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23122b3c'/%3E%3Cpath d='M8 23V16M16 23V9M24 23V13' stroke='%23a9d8bb' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top-row"><p class="eyebrow" id="eyebrow">Spacetel</p>
+      <div class="account" id="account" hidden><button id="manage-open" hidden>Update data</button><button id="signout">Sign out</button></div></div>
+    <h1>Non-CSP rankings</h1>
+    <p class="sub" id="sub">&nbsp;</p>
+    <div class="top-foot"><strong id="period">&nbsp;</strong><span id="through"></span></div>
+  </div>
+</header>
+
+<nav class="filters" id="filters" aria-label="Filters" hidden>
+  <div class="wrap">
+    <button class="pick" data-open="region"><small>Region</small><span id="f-region">All regions</span></button>
+    <button class="pick" data-open="market"><small>Market</small><span id="f-market">All markets</span></button>
+    <button class="pick" data-open="store"><small>Store</small><span id="f-store">All stores</span></button>
+    <button class="pick" data-open="period"><small>Dates</small><span id="f-period">&nbsp;</span></button>
+    <button class="reset" id="reset" hidden>Reset filters</button>
+  </div>
+</nav>
+
+<main class="wrap" id="main" data-view="markets">
+  <form id="login" class="login" hidden>
+    <h2>Sign in</h2>
+    <label for="login-pw">Password</label>
+    <input id="login-pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+    <label class="opt"><input type="checkbox" id="login-show">Show password</label>
+    <p class="status bad" id="login-status" role="alert"></p>
+    <button class="primary" id="login-go">Sign in</button>
+  </form>
+  <p id="message" class="message" role="status">Loading upgrades…</p>
+  <div id="content" hidden>
+    <section class="tiles" aria-label="Totals">
+      <div class="tile"><h2>Total upgrades</h2><b id="k-total"></b><p id="k-total-sub"></p></div>
+      <div class="tile"><h2>Non-CSP</h2><b id="k-non"></b><p id="k-non-sub"></p></div>
+      <div class="tile"><h2>Non-CSP rate</h2><b id="k-rate"></b><p id="k-rate-sub"></p></div>
+    </section>
+
+    <div class="bar">
+      <div class="tabs" role="group" aria-label="Rank by">
+        <button data-view="regions">Regions</button>
+        <button data-view="markets">Markets</button>
+        <button data-view="stores" id="tab-stores">Stores</button>
+      </div>
+      <ul class="legend" aria-label="Color bands">
+        <li class="hi">50%+</li><li class="mid">30%-49.9%</li><li class="lo">Below 30%</li>
+      </ul>
+    </div>
+
+    <div class="cols">
+      <section id="groups" aria-labelledby="groups-h">
+        <div class="list-head"><h2 id="groups-h"></h2><span>Non-CSP %</span></div>
+        <ol id="group-list"></ol>
+      </section>
+      <section id="stores" aria-labelledby="stores-h">
+        <div class="stores-head"><h2 id="stores-h"></h2><p id="stores-sub"></p></div>
+        <table>
+          <thead><tr id="store-head"></tr></thead>
+          <tbody id="store-rows"></tbody>
+        </table>
+        <p class="total" id="store-total"></p>
+        <p class="quiet" id="store-none"></p>
+      </section>
+    </div>
+
+    <footer>
+      <p><span>Non-CSP % = (Non CSP + Non CSP-New BAN) / total upgrades. The small percentages are shares of total upgrades too, so they add up to the Non-CSP %.</span> <strong>Higher is better</strong></p>
+      <p>Suggested color bands for review; not official targets.</p>
+      <details><summary id="files-h"></summary><ul id="files"></ul></details>
+    </footer>
+  </div>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheet-h">
+  <div class="sheet-head"><h2 id="sheet-h"></h2><button id="sheet-done" class="primary">Done</button></div>
+  <input id="sheet-search" type="search" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <div id="sheet-body"></div>
+</dialog>
+
+<dialog id="manage" aria-labelledby="manage-h">
+  <div class="sheet-head"><h2 id="manage-h">Update data and password</h2><button id="manage-done" class="primary">Done</button></div>
+  <div class="manage-body">
+    <section>
+      <h3>Upload data</h3>
+      <p>Choose one or more .xlsx files: a single day, or the full workbook. If a day is already on the dashboard, the newest upload replaces it.</p>
+      <label class="file" for="up-file">Excel files</label>
+      <input id="up-file" type="file" multiple accept=".xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+      <ul id="up-list" class="files"></ul>
+      <p class="status" id="up-status" role="status"></p>
+      <button class="primary" id="up-publish" hidden>Publish</button>
+    </section>
+    <section>
+      <h3>Files on the dashboard</h3>
+      <p class="status" id="files-status" role="status"></p>
+      <ul id="file-list" class="files"></ul>
+    </section>
+    <section>
+      <h3>Dashboard password</h3>
+      <p>The password you give to people who view the dashboard. <span id="pw-note"></span></p>
+      <form id="pw-form">
+        <label for="pw-new">New password (8 or more characters)</label>
+        <input id="pw-new" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200">
+        <label class="opt"><input type="checkbox" id="pw-show">Show password</label>
+        <p class="status" id="pw-status" role="status"></p>
+        <button class="primary" id="pw-save">Change password</button>
+      </form>
+    </section>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

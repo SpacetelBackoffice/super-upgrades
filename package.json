@@ -1,0 +1,18 @@
+{
+  "name": "spacetel-non-csp-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.15",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "read-excel-file": "9.3.32"
+  }
+}
