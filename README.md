@@ -44,7 +44,7 @@ The first sheet needs these column headings in row 1, in any order. Other column
 
 `Location Code`, `Region`, `District Name`, `Area Managers`, `Store Names`, `Activity Date`, `Qty`, `CSP or NON CSP`
 
-The last column must say `CSP`, `Non CSP` or `Non CSP-New BAN`. If a row can't be read, nothing is published and the message names the row (on the site, or in the Netlify deploy log for GitHub uploads).
+The last column must say `CSP`, `Non CSP` or `Non CSP (Walk-in BAN)`. The earlier name `Non CSP-New BAN` still works and counts as Walk-in BAN. If a row can't be read, nothing is published and the message names the row (on the site, or in the Netlify deploy log for GitHub uploads).
 
 ## Which stores are listed
 

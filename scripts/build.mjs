@@ -25,7 +25,7 @@ try {
   const data = merge(books, aliases)
   for (const f of data.files) console.log(`${f.name}: ${f.from} to ${f.to}, ${f.used} of ${f.rows} rows used`)
   const sum = i => data.rows.reduce((t, r) => t + r[i], 0)
-  console.log(`GitHub data: ${sum(2)} CSP, ${sum(3)} Non CSP, ${sum(4)} Non CSP-New BAN across ${data.stores.length} stores and ${data.dates.length} days`)
+  console.log(`GitHub data: ${sum(2)} CSP, ${sum(3)} Non CSP, ${sum(4)} Non CSP (Walk-in BAN) across ${data.stores.length} stores and ${data.dates.length} days`)
 } catch (err) {
   console.error(`\nBUILD STOPPED - the live dashboard has not changed.\n${err.message}\n`)
   process.exit(1)

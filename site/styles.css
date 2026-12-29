@@ -149,6 +149,7 @@ dialog::backdrop { background: rgb(18 43 60 / .45); }
 }
 @media (max-width: 599px) {
   td.l { padding-bottom: 28px; }
+  .tile { padding: 10px 8px; } .tile p { font-size: 10.5px; letter-spacing: -.01em; }
   .tabs button { flex: 1 1 auto; padding: 0 6px; white-space: nowrap; }
 }
 @media (max-width: 374px) {

@@ -5,7 +5,7 @@
   const pct = (n, total) => `${(total ? (n / total) * 100 : 0).toFixed(1)}%`
   const plural = (n, word) => `${num(n)} ${word}${n === 1 ? '' : 's'}`
   const band = r => (r >= 0.5 ? 'hi' : r >= 0.3 ? 'mid' : 'lo')
-  const split = t => `<span>Non CSP ${num(t.non)} (${pct(t.non, t.total)})</span><span>New BAN ${num(t.ban)} (${pct(t.ban, t.total)})</span>`
+  const split = t => `<span>Non CSP ${num(t.non)} (${pct(t.non, t.total)})</span><span>Walk-in BAN ${num(t.ban)} (${pct(t.ban, t.total)})</span>`
   const wide = matchMedia('(min-width: 960px)')
 
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -184,9 +184,9 @@
     $('k-total').textContent = num(t.total)
     $('k-total-sub').textContent = `CSP ${num(t.csp)} (${pct(t.csp, t.total)})`
     $('k-non').textContent = num(t.both)
-    $('k-non-sub').innerHTML = `<span>Non CSP ${num(t.non)}</span><span>New BAN ${num(t.ban)}</span>`
+    $('k-non-sub').innerHTML = `<span>Non CSP ${num(t.non)}</span><span>Walk-in BAN ${num(t.ban)}</span>`
     $('k-rate').textContent = pct(t.both, t.total)
-    $('k-rate-sub').innerHTML = `<span>Non CSP ${pct(t.non, t.total)}</span><span>New BAN ${pct(t.ban, t.total)}</span>`
+    $('k-rate-sub').innerHTML = `<span>Non CSP ${pct(t.non, t.total)}</span><span>Walk-in BAN ${pct(t.ban, t.total)}</span>`
 
     $('main').dataset.view = view
     const shown = wide.matches && view === 'stores' ? 'markets' : view
